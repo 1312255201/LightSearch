@@ -34,6 +34,26 @@
 
 最近 12 次搜索条件存放在 `%LOCALAPPDATA%\com.lightsearch.desktop\history.json`，可在历史记录中清空。该目录还保存启动耗时与模式（startup.log），以及按需释放的内置程序。仅复制轻搜主程序即可运行。
 
+## 致谢与第三方组件
+
+轻搜建立在下列开源项目之上，感谢它们的作者和维护者。
+
+| 组件 | 用途 | 许可证 |
+| --- | --- | --- |
+| [ripgrep](https://github.com/BurntSushi/ripgrep) 16.0.0 | 文本搜索引擎，随程序分发未修改的官方 `rg.exe` | MIT 或 Unlicense |
+| [Tauri](https://tauri.app) 2 | 桌面程序框架和窗口 | MIT 或 Apache-2.0 |
+| [calamine](https://crates.io/crates/calamine) | 读取 Excel 工作簿 | MIT |
+| [csv](https://crates.io/crates/csv) | 解析 CSV 和 TSV | MIT 或 Unlicense |
+| [encoding_rs](https://crates.io/crates/encoding_rs) | 识别 UTF-8 与 GB18030 编码 | MIT 或 Apache-2.0，部分为 BSD-3-Clause |
+| [regex](https://crates.io/crates/regex) | 表格搜索的匹配 | MIT 或 Apache-2.0 |
+| [ignore](https://crates.io/crates/ignore) | 遍历文件夹并应用忽略规则 | MIT 或 Unlicense |
+| [rfd](https://crates.io/crates/rfd) | 原生文件对话框 | MIT |
+| [lucide](https://lucide.dev) | 界面图标 | ISC |
+
+主程序里编译进了两百多个 Rust 组件，其中少数采用 MPL-2.0，均未修改，源代码可从各自的 crates.io 页面下载。Vite、TypeScript 和 Tauri CLI 只在构建时使用，不随程序分发。程序使用系统已安装的 Microsoft WebView2 运行时和 .NET Framework，这两个组件也不随程序分发。
+
+MIT、ISC、BSD 和 Apache-2.0 等许可证都要求分发时保留版权声明和许可证全文。完整的组件清单、版权声明和许可证全文在 [ThirdParty.txt](public/ThirdParty.txt)，请与 `轻搜.exe` 放在一起分发。依赖变化后运行 `npm run third-party` 重新生成。
+
 ## 从源码构建
 
 开发环境为 Node.js 24、Rust MSVC x64、Visual Studio C++ 工具、Windows SDK、.NET Framework 4.8 和 WebView2。若本机没有把 Cargo 加入 PATH，可在当前 PowerShell 运行 `$env:Path = "$env:USERPROFILE\.cargo\bin;$env:Path"`。
@@ -54,3 +74,5 @@ node tests/desktop.mjs --tauri
 node tests/desktop.mjs --compat
 npm run package
 ```
+
+升级依赖后运行 `npm run third-party` 更新 `public/ThirdParty.txt`。

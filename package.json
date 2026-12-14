@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --port 1420 --strictPort",
     "prepare-rg": "node scripts/prepare-rg.mjs",
+    "third-party": "node scripts/third-party.mjs",
     "test:desktop": "npm run build && cargo build --manifest-path src-tauri/Cargo.toml --release --features smoke && node tests/desktop.mjs",
     "build": "tsc --noEmit && vite build",
     "tauri": "tauri",
