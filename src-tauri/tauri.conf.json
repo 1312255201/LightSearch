@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "LightSearch",
+  "version": "1.0.0",
+  "identifier": "com.lightsearch.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {"title":"轻搜  ·  LightSearch","width":1100,"height":740,"minWidth":820,"minHeight":560,"center":true,
+       "visible":false,"additionalBrowserArgs":"--disable-gpu --disable-background-networking --disable-extensions --no-first-run"}
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost 'self'",
+      "capabilities": [
+        {"identifier":"desktop","windows":["main"],"permissions":["core:default","dialog:allow-open"]}
+      ]
+    }
+  },
+  "bundle": {"active":false,"icon":["icons/icon.ico"]}
+}

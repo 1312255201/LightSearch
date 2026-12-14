@@ -1,0 +1,31 @@
+[package]
+name = "lightsearch"
+version = "1.0.0"
+edition = "2021"
+
+[features]
+smoke = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+calamine = "0.40.0"
+csv = "1.4.0"
+encoding_rs = "0.8.44"
+encoding_rs_io = "0.1.8"
+regex = "1.13.2"
+ignore = "0.4.35"
+rfd = "0.18"
+uuid = { version = "1.29.3", features = ["v4"] }
+
+[profile.release]
+strip = true
+opt-level = 2
+
+[profile.dev]
+debug = 0

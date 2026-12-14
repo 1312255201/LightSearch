@@ -1,0 +1,21 @@
+<svg width="288" height="156" viewBox="0 0 288 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="back" x2=".8" y2="1"><stop stop-color="#65daba"/><stop offset="1" stop-color="#17997f"/></linearGradient>
+<linearGradient id="front" x2=".3" y2="1"><stop stop-color="#b6f3dd"/><stop offset="1" stop-color="#75dabb"/></linearGradient>
+<linearGradient id="glass" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d2f7ef"/></linearGradient>
+</defs>
+<ellipse cx="144" cy="135" rx="90" ry="6" fill="#dfeeea"/>
+<circle cx="143" cy="76" r="72" fill="#eaf6f2"/>
+<path d="M46 93c-25-20-2-49 27-35m140 34c36-12 34-39 13-47" stroke="#98cabc" stroke-width="1.6" stroke-dasharray="4 5"/>
+<g transform="rotate(-16 53 70)" stroke-width="1.6"><rect x="37" y="56" width="30" height="36" rx="5" fill="#fff" stroke="#bcdbd4"/><path d="M44 66h16M44 73h12M44 80h7" stroke="#9fcfc3" stroke-linecap="round"/></g>
+<g transform="rotate(14 221 47)" stroke-width="1.6"><rect x="208" y="30" width="27" height="32" rx="5" fill="#fff" stroke="#bcdbd4"/><path d="M216 40l-4 5 4 5m11-10 4 5-4 5m-4-10-3 10" stroke="#69bca8" stroke-linecap="round"/></g>
+<path d="m79 122-8-69q-1-10 9-10h31l15 13h65q9 0 9 10l-6 59z" fill="url(#back)" stroke="#32b297" stroke-width="2"/>
+<g transform="rotate(-8 132 66)"><rect x="98" y="27" width="80" height="81" rx="7" fill="#fff" stroke="#acd9cf" stroke-width="2"/><path d="M111 41h28M111 51h54M111 61h45" stroke="#bddbd6" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M80 124l6-45q1-9 11-9h102q10 0 8 10l-8 44q-2 8-11 8H89q-10 0-9-8Z" fill="url(#front)" stroke="#4abea3" stroke-width="2"/>
+<path d="M98 84h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<path d="M193 116l23 22" stroke="#126859" stroke-width="12" stroke-linecap="round"/>
+<circle cx="176" cy="99" r="27" fill="url(#glass)" stroke="#147667" stroke-width="7"/>
+<path d="M162 98a15 15 0 0 1 14-14" stroke="white" stroke-width="5" stroke-linecap="round"/>
+<path d="m78 12 2.8 8 8 3-8 3-2.8 8-3-8-8-3 8-3Zm164 75 2.3 6 6 2.2-6 2.2-2.3 6-2-6-6-2.2 6-2.2Z" fill="#f5b854"/>
+<circle cx="59" cy="111" r="3" fill="#6dd5ba"/><circle cx="190" cy="24" r="3" fill="#6dd5ba"/>
+</svg>

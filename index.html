@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>轻搜 · LightSearch</title>
+  <link rel="icon" href="/logo.svg">
+</head>
+<body>
+  <header>
+    <img src="/logo.svg" width="32" height="32" alt="">
+    <h1>轻搜</h1><span class="brand">LightSearch</span>
+    <nav aria-label="搜索模式">
+      <button id="textMode" aria-pressed="true"><i data-lucide="file-text"></i>文本搜索</button>
+      <button id="tableMode" aria-pressed="false"><i data-lucide="table-2"></i>表格搜索</button>
+    </nav>
+    <div class="spacer"></div>
+    <button id="history"><i data-lucide="history"></i>历史记录</button>
+    <span class="divider"></span>
+    <button id="help"><i data-lucide="circle-help"></i>使用帮助</button>
+  </header>
+  <main>
+    <form id="form">
+      <div class="line">
+        <div class="term field">
+          <i data-lucide="search"></i>
+          <input type="text" id="term" aria-label="搜索内容" autofocus autocomplete="off" placeholder="输入要搜索的文字…" spellcheck="false">
+          <button type="button" id="clear" title="清空关键词" hidden><i data-lucide="x"></i></button>
+          <span class="divider"></span>
+          <button type="button" class="mode" id="sensitive" title="区分大小写" aria-label="区分大小写" aria-pressed="false">Aa</button>
+          <button type="button" class="mode" id="word" title="全词匹配" aria-label="全词匹配" aria-pressed="false"><i data-lucide="whole-word"></i></button>
+          <button type="button" class="mode" id="regex" title="正则表达式" aria-label="正则表达式" aria-pressed="false"><i data-lucide="regex"></i></button>
+        </div>
+        <button id="go" class="primary"><i data-lucide="search"></i>搜索</button>
+      </div>
+      <div class="line scope">
+        <div class="field">
+          <i data-lucide="folder"></i>
+          <input id="root" aria-label="搜索文件夹" autocomplete="off" spellcheck="false" placeholder="选择文件夹，或将文件夹拖到这里">
+          <button type="button" id="file" hidden>选择表格</button>
+          <button type="button" id="browse" title="选择文件夹  Ctrl+O">选择文件夹</button>
+        </div>
+        <button type="button" id="filters" aria-expanded="false"><i data-lucide="sliders-horizontal"></i>筛选<span id="badge" hidden></span><i data-lucide="chevron-down"></i></button>
+      </div>
+      <section id="tableFields" hidden>
+        <div class="field columnInput">
+          <label for="column">字段</label>
+          <input id="column" placeholder="全部字段，可输入多个列名" autocomplete="off" spellcheck="false">
+          <button type="button" id="readFields" title="从表头选择字段或工作表">选择字段<i data-lucide="chevron-down"></i></button>
+        </div>
+        <div class="field sheetInput"><label for="sheet">工作表</label><input id="sheet" placeholder="全部" autocomplete="off"></div>
+        <div class="field headerInput"><label for="headerRow">表头行</label><input type="number" min="1" max="1048576" value="1" id="headerRow"></div>
+        <label class="exact"><input type="checkbox" id="exact">整格匹配</label>
+      </section>
+      <section id="advanced" hidden>
+        <div class="line">
+          <label>包含文件<input id="include" placeholder="例如 *.txt, *.md" spellcheck="false" autocomplete="off"></label>
+          <label>排除文件或目录<input id="exclude" placeholder="例如 node_modules, target, *.log" spellcheck="false" autocomplete="off"></label>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="hidden">包含隐藏文件</label>
+          <label title="同时搜索被 .gitignore 等规则忽略的文件"><input type="checkbox" id="ignored">包含被忽略的文件</label>
+          <label title="适用于 GBK、GB2312 等编码的中文文件"><input type="checkbox" id="gbk">使用 GB18030 编码</label>
+          <div class="spacer"></div>
+          <button type="button" id="reset">重置筛选</button>
+        </div>
+      </section>
+    </form>
+    <div id="notice" role="status" hidden></div>
+    <section id="empty">
+      <img src="/folder.svg" alt="" width="272">
+      <h2 id="headline">从一个文件夹开始</h2>
+      <p id="hint">在本地文件中查找文字、代码或日志</p>
+      <button id="choose"><i data-lucide="folder-open"></i>选择文件夹<kbd>Ctrl O</kbd></button>
+    </section>
+    <section id="results" hidden>
+      <div class="summary"><h2>搜索结果</h2><span id="counts"></span><div class="spacer"></div><span id="elapsed"></span></div>
+      <div class="panes">
+        <aside>
+          <div class="panehead"><i data-lucide="files"></i>匹配文件<div class="spacer"></div><button id="sort" title="按文件名排序"><i data-lucide="arrow-down-a-z"></i></button></div>
+          <div id="files"></div>
+        </aside>
+        <article>
+          <div class="panehead">
+            <strong id="filename"></strong>
+            <div class="spacer"></div>
+            <button id="copyPath" title="复制完整路径"><i data-lucide="copy"></i>复制路径</button>
+            <button id="reveal" title="在资源管理器中定位"><i data-lucide="folder-open"></i>定位文件</button>
+          </div>
+          <div id="preview"></div>
+          <div id="pager" hidden><button id="prev">上一页</button><span></span><button id="next">下一页</button></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span class="dot"></span><span id="status" role="status">就绪</span><span class="divider"></span><span id="engine">ripgrep 16.0</span>
+    <div class="spacer"></div>
+    <kbd>Ctrl F</kbd>聚焦搜索<kbd>Enter</kbd>搜索<kbd>Esc</kbd>停止
+  </footer>
+  <dialog id="modal"><div class="modalhead"><h2></h2><button id="close" title="关闭"><i data-lucide="x"></i></button></div><div id="content"></div></dialog>
+  <div id="drop" hidden>松开鼠标，选择这个文件夹</div>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
